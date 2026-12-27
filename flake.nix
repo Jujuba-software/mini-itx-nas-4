@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 {
-  description = "micro-itx-nas-4 — Parametric 3D-printable Mini-ITX 4-bay hot-swap NAS enclosure";
+  description = "mini-itx-nas-4 — Parametric 3D-printable Mini-ITX 4-bay hot-swap NAS enclosure";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
@@ -26,7 +26,7 @@
       });
 
       packages = forAllSystems (pkgs: {
-        stencils = pkgs.runCommand "micro-itx-nas-4-stencils" { nativeBuildInputs = [ pkgs.python312 ]; } ''
+        stencils = pkgs.runCommand "mini-itx-nas-4-stencils" { nativeBuildInputs = [ pkgs.python312 ]; } ''
           python3 ${self}/scripts/generate_stencils.py --out "$out/dust-filter-stencils-letter-1to1.pdf"
         '';
       });
@@ -36,7 +36,7 @@
           app = name: description: commands: {
             type = "app";
             meta.description = description;
-            program = toString (pkgs.writeShellScript "micro-itx-nas-4-${name}" ''
+            program = toString (pkgs.writeShellScript "mini-itx-nas-4-${name}" ''
               set -euo pipefail
               export PATH="${pkgs.python312}/bin:$PATH"
               ${ocpEnv pkgs}

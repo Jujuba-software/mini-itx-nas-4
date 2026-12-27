@@ -1,4 +1,4 @@
-# micro-itx-nas-4
+# mini-itx-nas-4
 
 A compact, **10.7 L** 3D-printable desktop NAS enclosure combining a **Mini-ITX** motherboard, an off-the-shelf **4-bay 3.5" SAS/SATA trayless hot-swap cage** (SilverStone FS304-12G — no custom PCB required), a **fanless 250 W GaN ATX PSU** (HDPLEX), a **low-profile PCIe slot**, a **20×4 I2C status LCD**, illuminated power/reset switches, integrated **dust filtration on every side, top, and rear fan opening** (floor PSU vent intentionally unfiltered for passive convection), and an optional co-printed **Clear PETG light guide** for the motherboard's built-in addressable RGB LEDs.
 
@@ -30,7 +30,7 @@ Every printable part is provided in **3MF** format alongside native **AP214 STEP
 |---|---|
 | ![Internal Hardware Cutaway](output/renders/03_internal_cutaway.png) | ![Exploded Assembly Overview](output/renders/04_exploded_assembly.png) |
 
-> **Interactive 3D Viewer:** **[Open the live interactive 3D assembly viewer](https://jujuba-software.github.io/micro-itx-nas-4/)** directly in your browser, or download [`output/viewer/index.html`](output/viewer/index.html) to run 100% offline with zero network calls *(powered by the [`hwkit`](https://codeberg.org/AlexanderSidorenko/hwkit) viewer runtime and Three.js r128)*. Orbit, zoom, right-click any part to hide it, toggle **Assembled / Service Open / Exploded** views, slice along **X / Y / Z** section planes, highlight touching **Mates**, or step through the **10-step assembly guide** in 3D.
+> **Interactive 3D Viewer:** **[Open the live interactive 3D assembly viewer](https://jujuba-software.github.io/mini-itx-nas-4/)** directly in your browser, or download [`output/viewer/index.html`](output/viewer/index.html) to run 100% offline with zero network calls *(powered by the [`hwkit`](https://codeberg.org/AlexanderSidorenko/hwkit) viewer runtime and Three.js r128)*. Orbit, zoom, right-click any part to hide it, toggle **Assembled / Service Open / Exploded** views, slice along **X / Y / Z** section planes, highlight touching **Mates**, or step through the **10-step assembly guide** in 3D.
 
 ---
 
@@ -55,7 +55,7 @@ Every printable part is provided in **3MF** format alongside native **AP214 STEP
 ## Repository Structure
 
 ```text
-micro-itx-nas-4/
+mini-itx-nas-4/
 ├── flake.nix / flake.lock           # Optional Nix flake (devShell, nix run targets, nix flake check)
 ├── params.toml                      # 1. Single source of truth for all input dimensions & tolerances (mm)
 ├── cad/

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Clean-room CadQuery B-Rep models for off-the-shelf hardware in micro-itx-nas-4.
+"""Clean-room CadQuery B-Rep models for off-the-shelf hardware in mini-itx-nas-4.
 
 Every hardware component is returned as a multi-piece `HardwareComponent` with
 per-piece colors for STEP assemblies and interactive 3D viewers. All dimensions

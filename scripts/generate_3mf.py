@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Generate print-ready 3MF files for all printable parts of micro-itx-nas-4.
+"""Generate print-ready 3MF files for all printable parts of mini-itx-nas-4.
 
 Exports single-material and multi-material PrusaSlicer/OrcaSlicer/BambuStudio
 compatible 3MF archives with:
@@ -134,7 +134,7 @@ def write_3mf(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Generate print-ready 3MF files for micro-itx-nas-4.")
+    ap = argparse.ArgumentParser(description="Generate print-ready 3MF files for mini-itx-nas-4.")
     ap.add_argument("--params", type=Path, default=DEFAULT_PARAMS_PATH, help="Path to params.toml")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "output" / "3mf", help="Output directory for 3MF files")
     args = ap.parse_args()
@@ -163,7 +163,7 @@ def main() -> int:
         ],
         mmu_out,
         asm_name="04_UpperWallFrame_MultiMaterial",
-        title="micro-itx-nas-4 Upper Wall Frame (Multi-Material PC-CF + Clear PETG Light Guide)",
+        title=f"{p.project_name} Upper Wall Frame (Multi-Material PC-CF + Clear PETG Light Guide)",
         tol=p.mesh_tol,
         ang_tol=p.ang_tol,
     )
@@ -175,11 +175,11 @@ def main() -> int:
         if item.name == "07a_Feet_x4_TPU":
             out_name = "07a_Foot_TPU"
             raw_shape = item.shape.Solids()[0]
-            title = "micro-itx-nas-4 TPU Vibration-Damping Foot (Print Qty 4)"
+            title = f"{p.project_name} TPU Vibration-Damping Foot (Print Qty 4)"
         else:
             out_name = item.name
             raw_shape = item.shape
-            title = f"micro-itx-nas-4 {item.name}"
+            title = f"{p.project_name} {item.name}"
 
         oriented = orient_for_print(out_name, raw_shape)
         out_path = args.out_dir / f"{out_name}.3mf"

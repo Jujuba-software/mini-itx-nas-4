@@ -1,4 +1,4 @@
-# Master Input Parameters for micro-itx-nas-4
+# Master Input Parameters for mini-itx-nas-4
 # All linear dimensions are in millimeters (mm); angles in degrees.
 # Coordinate system:
 #   Origin (0, 0, 0) = outer front-bottom-left corner of the enclosure body
@@ -8,8 +8,8 @@
 #   +Z = Bottom -> Top  (0 .. 237.0)
 
 [project]
-name = "micro-itx-nas-4"
-title = "Micro-ITX 4-Bay Hot-Swap Desktop NAS Enclosure"
+name = "mini-itx-nas-4"
+title = "Mini-ITX 4-Bay Hot-Swap Desktop NAS Enclosure"
 version = "1.0.0"
 
 [enclosure]

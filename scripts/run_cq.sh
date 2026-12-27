@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Portable CadQuery runner for micro-itx-nas-4.
+# Portable CadQuery runner for mini-itx-nas-4.
 #
 # Usage:
 #   ./scripts/run_cq.sh --setup

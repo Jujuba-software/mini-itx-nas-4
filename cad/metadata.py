@@ -17,7 +17,7 @@ def scrub_step_file(path: Path) -> None:
     text = path.read_text(encoding="utf-8", errors="replace")
     clean_name = path.name.replace("'", "")
     replacement = (
-        f"FILE_NAME('{clean_name}','{DETERMINISTIC_ISO_TIME}',('micro-itx-nas-4'),"
+        f"FILE_NAME('{clean_name}','{DETERMINISTIC_ISO_TIME}',('mini-itx-nas-4'),"
         f"(''),'Open CASCADE STEP processor','CadQuery','');"
     )
     scrubbed, count = _STEP_FILE_NAME_RE.subn(replacement, text, count=1)

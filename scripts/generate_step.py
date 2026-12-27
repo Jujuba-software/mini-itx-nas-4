@@ -4,8 +4,8 @@
 
 Produces:
   - output/step/parts/<part>.step           (all 11 individual enclosure B-Rep solids)
-  - output/step/micro-itx-nas-4-enclosure-only.step
-  - output/step/micro-itx-nas-4-full-assembly.step  (enclosure + high-detail hardware models)
+  - output/step/mini-itx-nas-4-enclosure-only.step
+  - output/step/mini-itx-nas-4-full-assembly.step  (enclosure + high-detail hardware models)
 
 All STEP FILE_NAME headers are scrubbed to deterministic, path-free metadata.
 """
@@ -28,7 +28,7 @@ from cad.params import DEFAULT_PARAMS_PATH, load_params
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Generate STEP parts and assemblies for micro-itx-nas-4.")
+    ap = argparse.ArgumentParser(description="Generate STEP parts and assemblies for mini-itx-nas-4.")
     ap.add_argument("--params", type=Path, default=DEFAULT_PARAMS_PATH, help="Path to params.toml")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "output" / "step", help="Output directory for STEP files")
     args = ap.parse_args()
@@ -59,15 +59,15 @@ def main() -> int:
         scrub_step_file(out_p)
         print(f"  parts/{out_p.name:36s}  {out_p.stat().st_size / 1024:7.1f} KB")
 
-    asm_enc = cq.Assembly(name="micro_itx_nas_4_enclosure_only")
+    asm_enc = cq.Assembly(name="mini_itx_nas_4_enclosure_only")
     for item in enclosure:
         asm_enc.add(item.shape, name=item.name, color=cq.Color(*item.color_rgb))
-    enc_step = args.out_dir / "micro-itx-nas-4-enclosure-only.step"
+    enc_step = args.out_dir / "mini-itx-nas-4-enclosure-only.step"
     asm_enc.export(str(enc_step))
     scrub_step_file(enc_step)
     print(f"  {enc_step.name:42s}  {enc_step.stat().st_size / 1024:7.1f} KB")
 
-    asm_full = cq.Assembly(name="micro_itx_nas_4_full_assembly")
+    asm_full = cq.Assembly(name="mini_itx_nas_4_full_assembly")
     for item in enclosure:
         asm_full.add(item.shape, name=item.name, color=cq.Color(*item.color_rgb))
     for comp in hw_detailed:
@@ -75,7 +75,7 @@ def main() -> int:
         for piece_name, shape, rgb in comp.pieces:
             sub.add(shape, name=piece_name, color=cq.Color(*rgb))
         asm_full.add(sub, name=comp.name)
-    full_step = args.out_dir / "micro-itx-nas-4-full-assembly.step"
+    full_step = args.out_dir / "mini-itx-nas-4-full-assembly.step"
     asm_full.export(str(full_step))
     scrub_step_file(full_step)
     print(f"  {full_step.name:42s}  {full_step.stat().st_size / 1024:7.1f} KB")
