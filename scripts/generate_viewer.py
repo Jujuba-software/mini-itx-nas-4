@@ -276,7 +276,7 @@ def build_viewer_html(p) -> str:
     title = f"{p.project_name} · {p.project_title}"
     return f"""<!DOCTYPE html>
 <!--
-  Embedded 3D geometry data: CC BY-SA 4.0 (micro-itx-nas-4)
+  Embedded 3D geometry data: CC BY-SA 4.0 ({html.escape(p.project_name)})
   Bundled viewer runtimes: Three.js r128 (MIT) and hwkit viewer (MIT OR Apache-2.0)
 -->
 <html lang="en"><head><meta charset="utf-8">
@@ -310,7 +310,7 @@ hwkit viewer runtime (dual-licensed MIT OR Apache-2.0)
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Generate offline interactive 3D HTML viewer for micro-itx-nas-4.")
+    ap = argparse.ArgumentParser(description="Generate offline interactive 3D HTML viewer for mini-itx-nas-4.")
     ap.add_argument("--params", type=Path, default=DEFAULT_PARAMS_PATH, help="Path to params.toml")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "output" / "viewer" / "index.html", help="Output HTML file")
     args = ap.parse_args()

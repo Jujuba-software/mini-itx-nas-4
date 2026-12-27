@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Studio Cycles renderer for micro-itx-nas-4 (Blender 4.x/5.x).
+"""Studio Cycles renderer for mini-itx-nas-4 (Blender 4.x/5.x).
 
 Usage:
   blender --background --python scripts/render_views.py -- <mesh_dir> <out_dir>
