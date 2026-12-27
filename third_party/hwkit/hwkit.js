@@ -666,13 +666,20 @@ function DesignView(root, D, geoms, opts = {}) {
     W.reach = r * 4;
     W.ground(b);
   }
-  // Explode: every copy moves away from the middle of the whole design, along the line from that middle to its own.
+  // Explode: use an explicit per-part [dx, dy, dz] vector when provided, otherwise move away from the middle of the whole design.
   const whole = new THREE.Box3();
   for (const o of all) whole.expandByObject(o);
   const mid = whole.getCenter(new THREE.Vector3());
-  for (const o of all) {
-    const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
-    o.userData.away = c.sub(mid).multiplyScalar(1.2);
+  for (const p of shown) {
+    const custom = Array.isArray(p.explode) && p.explode.length === 3 ? V(p.explode[0], p.explode[1], p.explode[2]) : null;
+    for (const o of p.copies) {
+      if (custom) {
+        o.userData.away = custom.clone();
+      } else {
+        const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+        o.userData.away = c.sub(mid).multiplyScalar(1.2);
+      }
+    }
   }
   let exploded = 0;
   function explode(t) {
