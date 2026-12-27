@@ -147,6 +147,7 @@ def build_viewer_html(p) -> str:
             "color": item.color_hex,
             "mesh": add_mesh(item.shape),
             "places": [IDENTITY],
+            "explode": list(EXPLODED_OFFSETS.get(item.name, (0.0, 0.0, 0.0))),
         })
         shapes_by_idx[entry_idx] = [item.shape]
 
@@ -170,6 +171,7 @@ def build_viewer_html(p) -> str:
             "color": primary_hex,
             "mesh": primary_mesh,
             "places": [IDENTITY],
+            "explode": list(EXPLODED_OFFSETS.get(comp.name, (0.0, 0.0, 0.0))),
         }
         if extra_pieces:
             entry["pieces"] = extra_pieces
